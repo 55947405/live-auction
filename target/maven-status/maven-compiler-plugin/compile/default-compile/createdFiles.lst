@@ -1,0 +1,10 @@
+com\auction\config\DataInitializer.class
+com\auction\config\WebSocketConfig.class
+com\auction\dto\BidResponse.class
+com\auction\controller\AuctionController.class
+com\auction\model\AuctionItem$AuctionStatus.class
+com\auction\model\AuctionItem.class
+com\auction\service\AuctionService.class
+com\auction\LiveAuctionApplication.class
+com\auction\dto\BidRequest.class
+com\auction\repository\AuctionRepository.class

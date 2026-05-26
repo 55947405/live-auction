@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Auction | Real-Time Bidding</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔨</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-logo">🔨</span>
+        <span class="nav-title">LiveAuction</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active">Auctions</a>
+        <a href="#" class="nav-link">How It Works</a>
+        <a href="#" class="nav-link">Sell</a>
+      </div>
+      <div class="nav-right">
+        <div class="connection-status" id="connectionStatus">
+          <span class="dot"></span> Connecting...
+        </div>
+        <div class="nav-user">
+          <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20" />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Bid. Win. <span class="hero-highlight">Live.</span></h1>
+      <p class="hero-subtitle">Real-time auction platform with instant bidding powered by WebSocket</p>
+      <div class="stats-banner">
+        <div class="stat-item">
+          <span class="stat-value" id="statAuctions">0</span>
+          <span class="stat-label">Live Auctions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statBids">0</span>
+          <span class="stat-label">Total Bids</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statHighest">$0</span>
+          <span class="stat-label">Highest Bid</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value live-dot">●</span>
+          <span class="stat-label">You're Live</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="section-header">
+      <h2>🔥 Active Auctions</h2>
+      <p>Click any item to place your bid — updates appear instantly for everyone</p>
+    </div>
+
+    <div id="auctionGrid" class="auction-grid">
+      <p class="loading">⏳ Loading auctions...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>🔨 LiveAuction</h3>
+          <p>A real-time bidding platform built to demonstrate WebSocket communication, concurrent bid handling, and event-driven architecture.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Tech Stack</h4>
+          <ul>
+            <li>Spring Boot 3.2</li>
+            <li>WebSocket + STOMP</li>
+            <li>H2 In-Memory DB</li>
+            <li>Spring Data JPA</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Features</h4>
+          <ul>
+            <li>Real-time bid sync</li>
+            <li>Concurrency safe</li>
+            <li>Auto auction expiry</li>
+            <li>SockJS fallback</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Architecture</h4>
+          <ul>
+            <li>Controller → Service → Repo</li>
+            <li>STOMP Pub/Sub</li>
+            <li>Synchronized bids</li>
+            <li>Scheduled tasks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with ❤️ using Spring Boot & WebSocket | Interview Project Demo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bid Modal -->
+  <div id="bidModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
